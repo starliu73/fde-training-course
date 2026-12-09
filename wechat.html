@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE 培训教程 · 微信公众号图文稿</title>
+</head>
+<body style="margin:0;padding:0;background:#0a0e15;">
+<section style="max-width:677px;margin:0 auto;background:#0a0e15;color:#e8eef7;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1.8;padding:0 16px 60px;">
+
+  <section style="padding:36px 0 26px;border-bottom:1px solid #1f2c40;">
+    <p style="font-size:11px;letter-spacing:2px;color:#00D4FF;margin:0 0 14px;font-family:monospace;">FORWARD DEPLOYED ENGINEER · TRAINING PROGRAM</p>
+    <p style="font-size:26px;line-height:1.35;font-weight:bold;color:#ffffff;margin:0 0 14px;">AI 落地的"最后一公里"，<br>靠的不是模型，是 FDE</p>
+    <p style="font-size:15px;color:#93a4bd;margin:0;">一份参考埃森哲角色定义与交付方法论的企业级 FDE 培训教程</p>
+  </section>
+
+  <section style="padding:24px 0 8px;">
+    <p style="color:#c8d4e4;margin:0 0 14px;">过去两年，几乎所有企业都买了 AI，但大多数卡在了同一个地方：<strong style="color:#00D4FF;">Demo 很惊艳，生产上不去</strong>。</p>
+    <p style="color:#c8d4e4;margin:0 0 14px;">数据治理、身份权限、遗留系统、合规审计——这些"脏活"决定了 AI 能不能真正在企业里跑起来。埃森哲给出的答案很直接：从按里程碑的多年交付，转向 <strong style="color:#00D4FF;">AI-first、按 sprint 重塑</strong>，并大规模部署一种新角色——<strong style="color:#00D4FF;">FDE（前沿部署工程师）</strong>。</p>
+    <p style="color:#93a4bd;margin:0 0 14px;font-size:14px;">埃森哲与 Google Cloud 组建了 1,000 人的 Gemini Enterprise FDE 单元，并与 Palantir 合作规模化这套方法论。微软、AWS、TCS 也在做类似投入。</p>
+    <p style="color:#c8d4e4;margin:0;">下面这份教程，拆解了 FDE 到底该怎么培养。它可以直接拿去开班。</p>
+  </section>
+
+  <section style="background:#00D4FF0f;border:1px solid #00D4FF59;border-left:3px solid #00D4FF;border-radius:8px;padding:16px 18px;margin:20px 0 8px;">
+    <p style="margin:0;color:#cfe9f2;font-size:14px;"><strong style="color:#00D4FF;">核心信条 ·</strong> FDE 不是支持角色，也不是顾问角色。他们嵌进客户团队，用真实数据、真实用户反馈迭代，把 AI 从"可演示"推到"可生产、可运维、可产生价值"。days 出原型，weeks 上生产。</p>
+  </section>
+
+  <section style="padding:30px 0 8px;">
+    <p style="font-family:monospace;font-size:12px;color:#00D4FF;letter-spacing:1px;margin:0 0 8px;">01 / 设计依据</p>
+    <p style="font-size:20px;font-weight:bold;color:#ffffff;margin:0 0 16px;">直接对齐埃森哲 FDE 的四大职责</p>
+    <p style="color:#93a4bd;margin:0 0 16px;font-size:14px;">教程骨架映射埃森哲官方 Senior FDE 岗位定义，并叠加三条不可妥协的方法论红线。</p>
+
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-weight:bold;margin:0 0 6px;font-size:14px;">Strategic Client Leadership</p>
+      <p style="color:#93a4bd;margin:0;font-size:14px;">从 discovery 到 production 端到端、C-suite 参与、workshop 识别高价值用例 → 单元 A + 单元 D</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-weight:bold;margin:0 0 6px;font-size:14px;">Solution Design &amp; Delivery</p>
+      <p style="color:#93a4bd;margin:0;font-size:14px;">工具无关地架构企业级 AI 系统，满足安全 / 扩展 / 成本 / 可靠性 → 单元 B</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-weight:bold;margin:0 0 6px;font-size:14px;">Technical Leadership</p>
+      <p style="color:#93a4bd;margin:0;font-size:14px;">架构取舍、技术方向、双方团队导师制、主导故障诊断 → 单元 C + 运营机制</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-weight:bold;margin:0 0 6px;font-size:14px;">Governance &amp; Operational Excellence</p>
+      <p style="color:#93a4bd;margin:0;font-size:14px;">评估框架、LLMOps、drift detection、day-one 合规 → 单元 C</p>
+    </section>
+
+    <section style="background:#00D4FF0f;border-radius:8px;padding:14px 18px;margin-top:16px;">
+      <p style="margin:0 0 8px;color:#e8eef7;font-size:14px;"><strong style="color:#00D4FF;">三条红线：</strong></p>
+      <p style="margin:0 0 6px;color:#93a4bd;font-size:14px;">· <strong style="color:#e8eef7;">360° 价值</strong>：不只算成本，衡量对客户 / 员工 / 股东 / 伙伴 / 社会的价值。85% 的 AI 领先者用它衡量项目成功。</p>
+      <p style="margin:0 0 6px;color:#93a4bd;font-size:14px;">· <strong style="color:#e8eef7;">T 型人才</strong>：技术深度 + 行业纵深，搭起 as-is 到 future 的桥。</p>
+      <p style="margin:0;color:#93a4bd;font-size:14px;">· <strong style="color:#e8eef7;">Responsible AI</strong>：合规内嵌于交付，而非事后审查。</p>
+    </section>
+  </section>
+
+  <section style="padding:30px 0 8px;">
+    <p style="font-family:monospace;font-size:12px;color:#00D4FF;letter-spacing:1px;margin:0 0 8px;">02 / 能力模型</p>
+    <p style="font-size:20px;font-weight:bold;color:#ffffff;margin:0 0 16px;">T 型能力：广度是入场券，纵深是定价权</p>
+    <p style="color:#93a4bd;margin:0 0 16px;font-size:14px;">横向五个能力域——工程底座 / 企业数据 / 云与系统 / AI 与智能体 / 客户与咨询；纵向一条行业纵深，比如供应链、SAP/ERP。</p>
+
+    <section style="background:#141d2c;border:1px solid #2a3b55;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-family:monospace;font-size:12px;margin:0 0 6px;">L1 · 部署工程师</p>
+      <p style="color:#93a4bd;margin:0;font-size:14px;">在指导下交付单一用例。跑通发现 → PoC → 部署全流程，掌握 Python/TypeScript + 一种云平台 + RAG。</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #2a3b55;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-family:monospace;font-size:12px;margin:0 0 6px;">L2 · 高级 FDE</p>
+      <p style="color:#93a4bd;margin:0;font-size:14px;">独立负责客户账户。端到端拥有结果，处理遗留系统 / 受监管数据，带教他人，做架构取舍。</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #2a3b55;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-family:monospace;font-size:12px;margin:0 0 6px;">L3 · FDE Tech Lead</p>
+      <p style="color:#93a4bd;margin:0;font-size:14px;">技术方向与资产沉淀。多项目技术领导、评估体系、现场情报回流、可复用资产沉淀。</p>
+    </section>
+
+    <section style="background:#00D4FF0f;border-radius:8px;padding:14px 18px;margin-top:16px;">
+      <p style="margin:0;color:#cfe9f2;font-size:14px;"><strong style="color:#00D4FF;">角色边界（必须先讲清）：</strong>销售工程师卖愿景、做演示；解决方案架构师画蓝图；FDE 在成交后进场，写代码、上生产、对采纳和结果负责。Dev 造平台，Delta（FDE）在客户现场把平台变成能跑的业务系统。</p>
+    </section>
+  </section>
+
+  <section style="padding:30px 0 8px;">
+    <p style="font-family:monospace;font-size:12px;color:#00D4FF;letter-spacing:1px;margin:0 0 8px;">03 / 课程体系</p>
+    <p style="font-size:20px;font-weight:bold;color:#ffffff;margin:0 0 16px;">六周强化，四个单元十六个模块</p>
+    <p style="color:#93a4bd;margin:0 0 16px;font-size:14px;">全部在带脏数据、权限混乱的真实沙箱中实操，每个模块都有可验收产出。</p>
+
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-weight:bold;margin:0 0 8px;">单元 A · 心智与发现</p>
+      <p style="color:#93a4bd;margin:0 0 4px;font-size:14px;">A1 角色与心智｜A2 客户发现与问题分解｜A3 价值与 360°</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">产出：能力 gap map、Discovery Proposal（验收门 1）、用例价值矩阵</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-weight:bold;margin:0 0 8px;">单元 B · 技术与平台</p>
+      <p style="color:#93a4bd;margin:0 0 4px;font-size:14px;">B1 企业数据工程｜B2 本体与语义层｜B3 企业 RAG｜B4 智能体编排｜B5 集成与身份｜B6 云上部署</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">产出：数据质量报告、业务本体模型、权限感知 RAG（验收门 2）、HITL 智能体、企业集成（验收门 3）、部署脚本</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-weight:bold;margin:0 0 8px;">单元 C · 交付与治理</p>
+      <p style="color:#93a4bd;margin:0 0 4px;font-size:14px;">C1 AI 评估与可观测｜C2 生产加固与运营｜C3 治理与 Responsible AI</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">产出：评估报告、生产验收（验收门 4）、风险登记册 + guardrail 策略</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+      <p style="color:#00D4FF;font-weight:bold;margin:0 0 8px;">单元 D · 客户与经营</p>
+      <p style="color:#93a4bd;margin:0 0 4px;font-size:14px;">D1 客户沟通与采纳｜D2 现场情报与产品飞轮｜D3 360° 价值经营｜D4 Capstone 与结业演练</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">产出：高管演示、可复用加速器、价值实现计划、客户交接（验收门 5）</p>
+    </section>
+  </section>
+
+  <section style="padding:30px 0 8px;">
+    <p style="font-family:monospace;font-size:12px;color:#00D4FF;letter-spacing:1px;margin:0 0 8px;">04 / 交付方法论</p>
+    <p style="font-size:20px;font-weight:bold;color:#ffffff;margin:0 0 16px;">五阶段 SOP，每阶段都有门禁</p>
+
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:14px 18px;margin-bottom:10px;">
+      <p style="color:#e8eef7;margin:0 0 4px;font-size:14px;"><strong style="color:#00D4FF;">01</strong> 发现 Discovery — 现场跟班、干系人访谈、流程观察</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">门禁：价值假设经客户确认</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:14px 18px;margin-bottom:10px;">
+      <p style="color:#e8eef7;margin:0 0 4px;font-size:14px;"><strong style="color:#00D4FF;">02</strong> 定义 Scope — sprint 切分、范围护栏、评估前置</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">门禁：Discovery Proposal 通过</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:14px 18px;margin-bottom:10px;">
+      <p style="color:#e8eef7;margin:0 0 4px;font-size:14px;"><strong style="color:#00D4FF;">03</strong> 构建 Build PoC — 天级出原型、真实数据迭代</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">门禁：原型跑通核心场景</p>
+    </section>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:14px 18px;margin-bottom:10px;">
+      <p style="color:#e8eef7;margin:0 0 4px;font-size:14px;"><strong style="color:#00D4FF;">04</strong> 部署 Production — 遗留/身份/安全对接、CI/CD</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">门禁：生产验收与合规检查</p>
+    </section>
+    <section style="background:#00D4FF0f;border:1px solid #00D4FF59;border-radius:10px;padding:14px 18px;margin-bottom:10px;">
+      <p style="color:#e8eef7;margin:0 0 4px;font-size:14px;"><strong style="color:#00D4FF;">05</strong> 运营 Operate — 监控/drift、采纳推进、情报回流</p>
+      <p style="color:#085041;color:#93a4bd;margin:0;font-size:13px;">门禁：价值达标 + 完成交接</p>
+    </section>
+  </section>
+
+  <section style="padding:30px 0 8px;">
+    <p style="font-family:monospace;font-size:12px;color:#00D4FF;letter-spacing:1px;margin:0 0 8px;">05 / Capstone</p>
+    <p style="font-size:20px;font-weight:bold;color:#ffffff;margin:0 0 16px;">贯穿式实战：供应链控制塔 AI 助手</p>
+    <section style="background:#141d2c;border:1px solid #00D4FF59;border-radius:12px;padding:20px 18px;">
+      <p style="color:#c8d4e4;margin:0 0 12px;font-size:14px;">把 SAP/ERP 结构化数据与合同、质检报告、供应商邮件等非结构化文档打通，做成<strong style="color:#00D4FF;">权限感知的 RAG + 可执行动作的 agent</strong>，部署在客户 VPC 内，通过评估与灰度上线，最后交接给客户团队。</p>
+      <p style="color:#93a4bd;margin:0 0 6px;font-size:14px;">五个客户验收门：</p>
+      <p style="color:#64748b;margin:0;font-size:13px;">G1 Discovery Proposal → G2 权限感知 RAG → G3 企业集成（SAP + SSO）→ G4 生产验收 → G5 客户交接</p>
+      <p style="color:#64748b;margin:10px 0 0;font-size:13px;">每门配加权评分表 + 证据清单：架构决策记录、评估报告、风险登记册、STAR 案例。</p>
+    </section>
+  </section>
+
+  <section style="padding:30px 0 8px;">
+    <p style="font-family:monospace;font-size:12px;color:#00D4FF;letter-spacing:1px;margin:0 0 8px;">06 / 考核与认证</p>
+    <p style="font-size:20px;font-weight:bold;color:#ffffff;margin:0 0 16px;">绑定真实交付物，而非考试分数</p>
+    <section style="background:#141d2c;border:1px solid #1f2c40;border-radius:10px;padding:16px 18px;">
+      <p style="color:#93a4bd;margin:0 0 10px;font-size:14px;">问题分解与发现 <strong style="color:#00D4FF;">20%</strong></p>
+      <p style="color:#93a4bd;margin:0 0 10px;font-size:14px;">企业 RAG / 集成 / 部署 <strong style="color:#00D4FF;">30%</strong></p>
+      <p style="color:#93a4bd;margin:0 0 10px;font-size:14px;">评估、治理与 Responsible AI <strong style="color:#00D4FF;">20%</strong></p>
+      <p style="color:#93a4bd;margin:0 0 10px;font-size:14px;">生产加固与交接 <strong style="color:#00D4FF;">15%</strong></p>
+      <p style="color:#93a4bd;margin:0;font-size:14px;">客户沟通与经营 <strong style="color:#00D4FF;">15%</strong></p>
+    </section>
+    <p style="color:#64748b;margin:12px 0 0;font-size:13px;">借鉴埃森哲把 AI adoption 与晋升挂钩、以真实交付物做评估的做法。认证分 L1/L2/L3 三级。</p>
+  </section>
+
+  <section style="padding:30px 0 8px;">
+    <p style="font-family:monospace;font-size:12px;color:#00D4FF;letter-spacing:1px;margin:0 0 8px;">07 / 运营机制</p>
+    <p style="font-size:20px;font-weight:bold;color:#ffffff;margin:0 0 16px;">决定成败的四个设计</p>
+    <p style="color:#93a4bd;margin:0 0 8px;font-size:14px;"><strong style="color:#e8eef7;">01 环境</strong> — 不用干净玩具数据，用带 schema 缺失、脏数据、权限混乱的真实沙箱。</p>
+    <p style="color:#93a4bd;margin:0 0 8px;font-size:14px;"><strong style="color:#e8eef7;">02 师资</strong> — 技术深潜导师 + 客户经营导师"双导师制"，peer coaching 贯穿。</p>
+    <p style="color:#93a4bd;margin:0 0 8px;font-size:14px;"><strong style="color:#e8eef7;">03 回流</strong> — 每个项目强制产出结构化现场情报，回流平台团队并沉淀为可复用加速器。</p>
+    <p style="color:#93a4bd;margin:0 0 8px;font-size:14px;"><strong style="color:#e8eef7;">04 激励</strong> — 与真实客户用例、真实交付物评估挂钩，形成学习—实战—沉淀—复用飞轮。</p>
+  </section>
+
+  <section style="padding:30px 0 8px;">
+    <p style="font-family:monospace;font-size:12px;color:#00D4FF;letter-spacing:1px;margin:0 0 8px;">附录 / 4 天压缩版（初级）</p>
+    <p style="color:#93a4bd;margin:0 0 8px;font-size:14px;"><strong style="color:#00D4FF;">D1</strong> 认知与案例 — FDE 起源、AI 落地鸿沟、Palantir 案例</p>
+    <p style="color:#93a4bd;margin:0 0 8px;font-size:14px;"><strong style="color:#00D4FF;">D2</strong> 模式与能力 — FDE 三要素、发现方法、能力模型与评估</p>
+    <p style="color:#93a4bd;margin:0 0 8px;font-size:14px;"><strong style="color:#00D4FF;">D3</strong> 技术与演练 — 大模型 / RAG / Agent 底座、软技能、课堂演练</p>
+    <p style="color:#93a4bd;margin:0 0 8px;font-size:14px;"><strong style="color:#00D4FF;">D4</strong> 实战与评估 — 场景识别、MVP 迭代闭环、结业答辩</p>
+  </section>
+
+  <section style="margin-top:34px;padding-top:24px;border-top:1px solid #1f2c40;">
+    <p style="color:#64748b;font-size:13px;margin:0 0 8px;">依据来源：埃森哲官方 Senior FDE 岗位定义与 ANZ FDE 招聘说明、埃森哲 360° 价值与 AI 规模化研究、埃森哲 × Google Cloud 1,000 人 FDE 单元、行业通行 FDE 能力框架与课程体系。</p>
+    <p style="color:#00D4FF;font-size:13px;margin:0;">关键词：<span style="color:#00D4FF;">AI-first</span> · <span style="color:#00D4FF;">360° 价值</span> · <span style="color:#00D4FF;">T 型人才</span> · <span style="color:#00D4FF;">Responsible AI</span> · <span style="color:#00D4FF;">现场情报回流</span></p>
+  </section>
+
+</section>
+</body>
+</html>

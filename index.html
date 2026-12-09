@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业 FDE 培训教程 · 参考 Accenture</title>
+<style>
+:root{
+  --bg:#0a0e15; --bg2:#0f1622; --bg3:#141d2c; --bg4:#1a2537;
+  --border:#1f2c40; --border2:#2a3b55;
+  --cyan:#00D4FF; --cyan-soft:rgba(0,212,255,.12); --cyan-line:rgba(0,212,255,.35);
+  --text:#e8eef7; --muted:#93a4bd; --dim:#64748b;
+  --gold:#e6b45c;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.hl{color:var(--cyan);font-weight:600}
+.mono{font-family:var(--mono)}
+
+/* layout */
+.sidebar{position:fixed;top:0;left:0;width:250px;height:100vh;background:var(--bg2);border-right:1px solid var(--border);padding:28px 0;overflow-y:auto;z-index:10}
+.brand{padding:0 24px 24px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.brand .mark{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brand .dot{width:9px;height:9px;border-radius:2px;background:var(--cyan);box-shadow:0 0 0 4px var(--cyan-soft)}
+.brand h1{font-size:16px;letter-spacing:.5px;font-weight:600}
+.brand p{font-size:11.5px;color:var(--dim);font-family:var(--mono);letter-spacing:.4px}
+.nav a{display:block;padding:9px 24px 9px 26px;color:var(--muted);text-decoration:none;font-size:13px;border-left:2px solid transparent;transition:.18s}
+.nav a .n{font-family:var(--mono);color:var(--dim);font-size:11px;margin-right:10px}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,.02)}
+.nav a.active{color:var(--cyan);border-left-color:var(--cyan);background:var(--cyan-soft)}
+.nav a.active .n{color:var(--cyan)}
+.side-foot{padding:22px 24px 0;margin-top:18px;border-top:1px solid var(--border);font-size:11px;color:var(--dim);line-height:1.7}
+.side-foot b{color:var(--muted);font-weight:500}
+
+.main{margin-left:250px;padding:0 clamp(24px,5vw,72px) 90px;max-width:1200px}
+
+/* hero */
+.hero{padding:clamp(56px,9vh,104px) 0 54px;border-bottom:1px solid var(--border)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--cyan);margin-bottom:18px}
+.hero h2{font-size:clamp(30px,4.2vw,48px);line-height:1.25;font-weight:600;letter-spacing:-.5px;margin-bottom:16px}
+.hero .sub{color:var(--muted);font-size:15.5px;max-width:760px;margin-bottom:30px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.stat .num{font-family:var(--mono);font-size:27px;color:var(--cyan);font-weight:600;line-height:1}
+.stat .lab{font-size:12.5px;color:var(--muted);margin-top:8px}
+.creed{background:var(--cyan-soft);border:1px solid var(--cyan-line);border-left:3px solid var(--cyan);border-radius:8px;padding:16px 20px;font-size:14px;color:#cfe9f2}
+.creed b{color:var(--cyan)}
+
+/* section */
+section{padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
+.sec-num{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:1px}
+.sec-head h3{font-size:23px;font-weight:600;letter-spacing:-.2px}
+.sec-head::before{content:"";width:3px;height:22px;background:var(--cyan);border-radius:2px;align-self:center}
+.lead{color:var(--muted);margin-bottom:22px;max-width:820px}
+p{margin-bottom:14px}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin-bottom:22px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th{background:var(--bg4);color:var(--cyan);font-weight:600;text-align:left;padding:13px 16px;border-bottom:1px solid var(--border2);white-space:nowrap;font-size:12.5px;letter-spacing:.3px}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.018)}
+td.k{color:var(--text);font-weight:500;white-space:nowrap}
+.gate{display:inline-block;font-size:11px;font-family:var(--mono);color:var(--cyan);background:var(--cyan-soft);border:1px solid var(--cyan-line);border-radius:4px;padding:1px 7px;white-space:nowrap}
+
+/* cards grid */
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:22px;transition:.2s}
+.card:hover{border-color:var(--border2);background:var(--bg4)}
+.card .tag{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:1px;margin-bottom:10px}
+.card h4{font-size:16px;font-weight:600;margin-bottom:10px}
+.card p{font-size:13px;color:var(--muted);margin:0;line-height:1.7}
+.card ul{margin:10px 0 0;padding-left:18px}
+.card li{font-size:13px;color:var(--muted);margin-bottom:5px}
+.card li::marker{color:var(--cyan)}
+
+/* T model */
+.tmodel{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:26px 22px;margin-bottom:20px}
+.t-label{font-size:11px;font-family:var(--mono);color:var(--dim);letter-spacing:1px;margin-bottom:14px}
+.t-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.t-cell{background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:14px 6px;text-align:center;font-size:13px;color:#cfe0f2}
+.t-stem{width:34%;margin:0 auto;background:var(--cyan-soft);border:1px solid var(--cyan-line);border-top:none;border-radius:0 0 8px 8px;padding:14px 8px;text-align:center}
+.t-stem b{display:block;color:var(--cyan);font-size:14px}
+.t-stem span{font-size:12px;color:var(--muted)}
+.t-caption{text-align:center;font-size:12.5px;color:var(--dim);margin-top:12px}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;margin:8px 0 26px;overflow-x:auto;padding-bottom:6px}
+.flow .step{flex:1;min-width:132px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 14px;position:relative}
+.flow .step:last-child{border-color:var(--cyan-line);background:var(--cyan-soft)}
+.flow .step .sn{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+.flow .step h5{font-size:14.5px;margin:6px 0 8px;font-weight:600}
+.flow .step p{font-size:11.5px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.flow .step .gate-line{font-size:11px;color:var(--dim);border-top:1px dashed var(--border2);padding-top:8px}
+.flow .arrow{display:flex;align-items:center;color:var(--cyan);font-size:18px;padding:0 4px;flex:0 0 auto}
+
+/* capstone */
+.capstone{background:linear-gradient(180deg,var(--bg3),var(--bg2));border:1px solid var(--cyan-line);border-radius:14px;padding:28px;margin-bottom:20px}
+.capstone .tag{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:1.5px;margin-bottom:12px}
+.capstone h4{font-size:19px;margin-bottom:12px;font-weight:600}
+.capstone p{color:var(--muted);font-size:14px;max-width:780px}
+.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.gate-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 10px;font-size:11.5px;color:var(--muted);text-align:center}
+.gate-card b{display:block;color:var(--cyan);font-family:var(--mono);font-size:12px;margin-bottom:5px}
+
+/* weights */
+.weight{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.weight .wlab{width:170px;flex:0 0 auto;font-size:13px;color:var(--text)}
+.weight .track{flex:1;height:9px;background:var(--bg4);border-radius:5px;overflow:hidden}
+.weight .fill{height:100%;background:var(--cyan);border-radius:5px;transform-origin:left;animation:grow 1s ease both}
+.weight .wpct{font-family:var(--mono);font-size:12px;color:var(--cyan);width:40px;text-align:right}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.tags .t{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--muted)}
+.tags .t b{color:var(--cyan);font-weight:500}
+
+/* timeline */
+.tl{border-left:1px solid var(--border2);padding-left:24px;margin-left:8px}
+.tl .item{position:relative;padding-bottom:22px}
+.tl .item::before{content:"";position:absolute;left:-30px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.tl .item .d{font-family:var(--mono);font-size:12px;color:var(--cyan);margin-bottom:4px}
+.tl .item h5{font-size:14px;font-weight:600;margin-bottom:4px}
+.tl .item p{font-size:12.5px;color:var(--muted);margin:0}
+
+/* footer */
+footer{border-top:1px solid var(--border);margin-top:60px;padding-top:24px;color:var(--dim);font-size:12px}
+footer b{color:var(--muted);font-weight:500}
+
+@media(max-width:900px){
+  .sidebar{position:static;width:100%;height:auto;padding:16px 0;border-right:none;border-bottom:1px solid var(--border)}
+  .brand{padding:0 20px 14px;margin-bottom:8px}
+  .nav{display:flex;overflow-x:auto;padding:0 12px}
+  .nav a{white-space:nowrap;padding:8px 12px;border-left:none;border-bottom:2px solid transparent}
+  .nav a.active{border-left:none;border-bottom-color:var(--cyan)}
+  .side-foot{display:none}
+  .main{margin-left:0;padding:0 20px 60px}
+  .stats,.g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .gates{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .stats,.g3,.g4,.g2{grid-template-columns:1fr}
+  .hero h2{font-size:28px}
+}
+@media print{
+  .sidebar{display:none}.main{margin-left:0}
+  body{background:#fff;color:#111}
+  .card,.table-wrap,.tmodel{background:#fff;border-color:#ccc}
+  th,td{color:#111}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="mark"><span class="dot"></span><h1>FDE 培训教程</h1></div>
+    <p>参考 ACCENTURE · 2026</p>
+  </div>
+  <nav class="nav">
+    <a href="#overview" class="active"><span class="n">00</span>概览</a>
+    <a href="#basis"><span class="n">01</span>设计依据</a>
+    <a href="#model"><span class="n">02</span>培养目标与能力模型</a>
+    <a href="#curriculum"><span class="n">03</span>课程体系</a>
+    <a href="#method"><span class="n">04</span>五阶段交付方法论</a>
+    <a href="#capstone"><span class="n">05</span>Capstone 实战</a>
+    <a href="#assessment"><span class="n">06</span>考核与认证</a>
+    <a href="#ops"><span class="n">07</span>培训运营机制</a>
+    <a href="#stack"><span class="n">08</span>配套工具栈</a>
+    <a href="#compact"><span class="n">09</span>4 天压缩版</a>
+    <a href="#source"><span class="n">10</span>依据来源</a>
+  </nav>
+  <div class="side-foot"><b>核心信条</b><br>不是支持角色，也不是顾问角色。端到端拥有结果，days 出原型、weeks 上生产。</div>
+</aside>
+
+<main class="main">
+
+  <div class="hero" id="overview">
+    <div class="eyebrow">FORWARD DEPLOYED ENGINEER · TRAINING PROGRAM</div>
+    <h2>企业 FDE 培训教程<br><span style="color:var(--muted)">参考 Accenture 的角色定义与交付方法论</span></h2>
+    <p class="sub">把工程师从"写方案的人"改造成"端到端交付结果的人"。Accenture 正从 volume-based 多年交付转向 <span class="hl">AI-first、sprint-based reinvention</span>——其与 Google Cloud 组建 1,000 人 Gemini Enterprise FDE 单元，并与 Palantir 合作规模化该方法论。</p>
+    <div class="stats">
+      <div class="stat"><div class="num">04</div><div class="lab">Accenture FDE 核心职责域</div></div>
+      <div class="stat"><div class="num">05</div><div class="lab">端到端交付阶段</div></div>
+      <div class="stat"><div class="num">06</div><div class="lab">周强化训练周期</div></div>
+      <div class="stat"><div class="num">03</div><div class="lab">认证等级 L1 / L2 / L3</div></div>
+    </div>
+    <div class="creed"><b>核心信条 ·</b> FDE 嵌进客户团队，用真实数据、真实用户反馈迭代，把 AI 从"可演示"推到"可生产、可运维、可产生价值"。</div>
+  </div>
+
+  <section id="basis">
+    <div class="sec-head"><span class="sec-num">01</span><h3>设计依据</h3></div>
+    <p class="lead">教程骨架直接映射 Accenture 官方 Senior FDE 岗位定义的四大职责，并叠加三条不可妥协的方法论红线。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Accenture FDE 四大职责</th><th>培训中的落地</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Strategic Client Leadership</td><td>从 discovery 到 production 端到端、C-suite 参与、workshop 识别高价值用例 → 单元 A「发现与价值」+ 单元 D「高管沟通」</td></tr>
+        <tr><td class="k">Solution Design &amp; Delivery</td><td>工具无关地架构企业级 AI 系统，满足安全 / 扩展 / 成本 / 可靠性 → 单元 B「技术与平台」</td></tr>
+        <tr><td class="k">Technical Leadership</td><td>架构取舍、技术方向、双方团队导师制、主导故障诊断 → 单元 C「生产加固」+ 运营机制</td></tr>
+        <tr><td class="k">Governance &amp; Operational Excellence</td><td>评估框架、LLMOps、drift detection、day-one 合规 → 单元 C「治理与 Responsible AI」</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid g3">
+      <div class="card"><div class="tag">360° VALUE</div><h4>360° 价值</h4><p>不只算成本，衡量对客户、员工、股东、伙伴、社会的价值。领先企业中 85% 用 360° 价值框架衡量 AI 项目成功。</p></div>
+      <div class="card"><div class="tag">T-SHAPED</div><h4>T 型人才</h4><p>技术深度 + 行业纵深，搭起从 as-is 到 future 的桥。广度是入场券，纵深决定定价权。</p></div>
+      <div class="card"><div class="tag">RESPONSIBLE AI</div><h4>Responsible AI</h4><p>合规内嵌于交付，而非事后审查。偏见、幻觉、PII、模型风险在 day one 就进入设计。</p></div>
+    </div>
+  </section>
+
+  <section id="model">
+    <div class="sec-head"><span class="sec-num">02</span><h3>培养目标与能力模型</h3></div>
+    <p class="lead"><span class="hl">T 型能力</span> = 五域广度（工程底座 / 企业数据 / 云与系统 / AI 与智能体 / 客户与咨询）+ 一条行业纵深（如供应链、SAP/ERP）。</p>
+    <div class="tmodel">
+      <div class="t-label">T-SHAPED COMPETENCY · 横向广度 × 纵向纵深</div>
+      <div class="t-row">
+        <div class="t-cell">工程底座</div><div class="t-cell">企业数据</div><div class="t-cell">云与系统</div><div class="t-cell">AI 与智能体</div><div class="t-cell">客户与咨询</div>
+      </div>
+      <div class="t-stem"><b>行业纵深</b><span>供应链 · SAP / ERP</span></div>
+      <div class="t-caption">一技之长，钉进客户业务</div>
+    </div>
+    <div class="grid g3" style="margin-bottom:20px">
+      <div class="card"><div class="tag">L1</div><h4>部署工程师</h4><p>在指导下交付单一用例。能跑通发现 → PoC → 部署全流程，掌握 Python/TypeScript + 一种云平台 + RAG。</p></div>
+      <div class="card"><div class="tag">L2</div><h4>高级 FDE</h4><p>独立负责客户账户。端到端拥有结果，处理遗留系统 / 受监管数据，带教他人，做架构取舍。</p></div>
+      <div class="card"><div class="tag">L3</div><h4>FDE Tech Lead</h4><p>技术方向与资产沉淀。多项目技术领导、评估体系、field intelligence 回流、可复用资产沉淀。</p></div>
+    </div>
+    <div class="card" style="border-color:var(--cyan-line)">
+      <div class="tag">ROLE BOUNDARY · 角色边界（必须先讲清）</div>
+      <p>销售工程师卖愿景、演示产品；解决方案架构师画蓝图和方案；<span class="hl">FDE 在成交后进场，写代码、部署上生产、对采纳和结果负责</span>。Dev（核心平台工程师）造平台，Delta（FDE）在客户现场把平台变成能跑的业务系统——两者互相输送情报。</p>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="sec-head"><span class="sec-num">03</span><h3>课程体系 · 六周强化版</h3></div>
+    <p class="lead">四个单元、十六个模块，全部在带脏数据、权限混乱的真实沙箱中实操；每个模块都有可验收的实战产出。</p>
+
+    <h4 style="margin:6px 0 14px;color:var(--muted);font-size:14px">单元 A · 心智与发现（约 0.5 周）</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th>模块</th><th>关键内容</th><th>实战产出</th></tr></thead><tbody>
+        <tr><td class="k">A1 FDE 角色与心智</td><td>Palantir 起源与 Delta 模式、radical ownership、days-not-quarters、AI 最后一公里、模糊中前进</td><td>角色认知测评 + 能力 gap map</td></tr>
+        <tr><td class="k">A2 客户发现与问题分解</td><td>干系人访谈、five-step decomposition、Minto 金字塔、模糊问题变规格、scope creep 管理</td><td><span class="gate">验收门 1</span> Discovery Proposal</td></tr>
+        <tr><td class="k">A3 价值与 360°</td><td>用例优先级（价值 × 可行性）、business case、CEO 赞助乘数、价值假设</td><td>用例价值矩阵 + 价值假设</td></tr>
+      </tbody></table></div>
+
+    <h4 style="margin:6px 0 14px;color:var(--muted);font-size:14px">单元 B · 技术与平台（约 2.5 周）</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th>模块</th><th>关键内容</th><th>实战产出</th></tr></thead><tbody>
+        <tr><td class="k">B1 企业数据工程</td><td>schema recovery、高级 SQL、ETL/ELT、dbt、Medallion、实体消歧、data contracts、PySpark</td><td>数据质量报告</td></tr>
+        <tr><td class="k">B2 本体与语义层</td><td>object / property / action type、双向写回、行级权限、OSDK、sandbox branching</td><td>业务本体模型</td></tr>
+        <tr><td class="k">B3 企业 RAG 与 grounding</td><td>chunking、向量库选型、混合检索 + RRF、检索调优、文档级权限、RAG 评估</td><td><span class="gate">验收门 2</span> 权限感知 RAG</td></tr>
+        <tr><td class="k">B4 智能体与工具编排</td><td>LangGraph 有状态 agent、多 agent 委派、HITL 门禁、内部 API tool calling、MCP、agent 评估</td><td>HITL 智能体</td></tr>
+        <tr><td class="k">B5 企业集成与身份</td><td>SAML / OIDC / OAuth2 / SCIM、遗留系统桥接、SAP / Salesforce / ServiceNow 集成</td><td><span class="gate">验收门 3</span> 企业集成</td></tr>
+        <tr><td class="k">B6 云上部署</td><td>VPC / 网络隔离、私有 K8s、workload identity、防火墙后部署、Terraform IaC</td><td>可复现部署脚本</td></tr>
+      </tbody></table></div>
+
+    <h4 style="margin:6px 0 14px;color:var(--muted);font-size:14px">单元 C · 交付与治理（约 1.5 周）</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th>模块</th><th>关键内容</th><th>实战产出</th></tr></thead><tbody>
+        <tr><td class="k">C1 AI 评估与可观测</td><td>评估框架、LLM-as-a-judge、AutoSxS、LangSmith / Phoenix、监控与 drift、CI/CD、guardrail 回归测试</td><td>评估报告</td></tr>
+        <tr><td class="k">C2 生产加固与运营</td><td>PoC → 生产鸿沟、性能与可靠性、AI 事故响应、runbook、canary / 灰度、客户交接</td><td><span class="gate">验收门 4</span> 生产验收</td></tr>
+        <tr><td class="k">C3 治理与 Responsible AI</td><td>Responsible AI 合规、偏见 / 幻觉 / PII、模型风险管理、零信任、RBAC / ABAC、审计链、红队与提示注入</td><td>风险登记册 + guardrail 策略</td></tr>
+      </tbody></table></div>
+
+    <h4 style="margin:6px 0 14px;color:var(--muted);font-size:14px">单元 D · 客户与经营（约 1.5 周）</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th>模块</th><th>关键内容</th><th>实战产出</th></tr></thead><tbody>
+        <tr><td class="k">D1 客户沟通与采纳</td><td>高管沟通、干系人管理、技术 peer 式对话、demo、推动采纳、化解质疑</td><td>高管演示</td></tr>
+        <tr><td class="k">D2 Field intelligence 与产品飞轮</td><td>模式 / 资产 / 加速器沉淀、结构化情报回流平台团队、从定制修补到核心特性</td><td>现场情报报告 + 可复用加速器</td></tr>
+        <tr><td class="k">D3 360° 价值经营</td><td>客户价值实现、多 stakeholder 价值衡量、路线图影响、可信顾问</td><td>价值实现计划</td></tr>
+        <tr><td class="k">D4 Capstone 与结业演练</td><td>模拟客户访谈、协作工作坊、STAR 案例陈述</td><td><span class="gate">验收门 5</span> 客户交接</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="method">
+    <div class="sec-head"><span class="sec-num">04</span><h3>五阶段交付方法论</h3></div>
+    <p class="lead">贯穿全程的 SOP。每阶段都有明确目标、关键动作与门禁标准，未过门禁不得进入下一阶段。</p>
+    <div class="flow">
+      <div class="step"><div class="sn">01</div><h5>发现 Discovery</h5><p>现场跟班、干系人访谈、流程观察、问题分解</p><div class="gate-line">门禁：价值假设经客户确认</div></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="sn">02</div><h5>定义 Scope</h5><p>sprint 切分、范围护栏、成功指标与评估前置</p><div class="gate-line">门禁：Discovery Proposal 通过</div></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="sn">03</div><h5>构建 Build PoC</h5><p>天级出可用原型、真实数据、真实用户反馈迭代</p><div class="gate-line">门禁：原型跑通核心场景</div></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="sn">04</div><h5>部署 Production</h5><p>客户基础设施集成、遗留 / 身份 / 安全对接、CI/CD</p><div class="gate-line">门禁：生产验收与合规检查</div></div>
+      <div class="arrow">›</div>
+      <div class="step"><div class="sn">05</div><h5>运营 Operate</h5><p>监控 / drift、事故响应、采纳推进、情报回流</p><div class="gate-line">门禁：价值达标 + 完成交接</div></div>
+    </div>
+  </section>
+
+  <section id="capstone">
+    <div class="sec-head"><span class="sec-num">05</span><h3>Capstone 实战项目</h3></div>
+    <div class="capstone">
+      <div class="tag">END-TO-END CLIENT ENGAGEMENT</div>
+      <h4>供应链控制塔 AI 助手</h4>
+      <p>将 SAP/ERP 结构化数据与大量非结构化文档（合同、质检报告、供应商邮件）打通，做成<span class="hl">权限感知的 RAG + 可执行动作的 agent</span>，部署在客户 VPC 内，通过评估与灰度上线，最后交接给客户团队。五个客户验收门贯穿发现 → 生产 → 交接。</p>
+      <div class="gates">
+        <div class="gate-card"><b>G1</b>Discovery Proposal</div>
+        <div class="gate-card"><b>G2</b>权限感知 RAG</div>
+        <div class="gate-card"><b>G3</b>企业集成（SAP + SSO）</div>
+        <div class="gate-card"><b>G4</b>生产验收</div>
+        <div class="gate-card"><b>G5</b>客户交接</div>
+      </div>
+    </div>
+    <p class="lead" style="margin:0">每门配<span class="hl">加权评分表 + 证据清单</span>：架构决策记录、评估报告、风险登记册、STAR 案例。</p>
+  </section>
+
+  <section id="assessment">
+    <div class="sec-head"><span class="sec-num">06</span><h3>考核与认证</h3></div>
+    <p class="lead">评分绑定真实交付物证据，而非考试分数——借鉴 Accenture 把 AI adoption 与晋升挂钩、以真实交付物做评估的做法。</p>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px">
+      <div class="weight"><div class="wlab">问题分解与发现</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="wpct">20%</div></div>
+      <div class="weight"><div class="wlab">企业 RAG / 集成 / 部署</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="wpct">30%</div></div>
+      <div class="weight"><div class="wlab">评估、治理与 Responsible AI</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="wpct">20%</div></div>
+      <div class="weight"><div class="wlab">生产加固与交接</div><div class="track"><div class="fill" style="width:15%"></div></div><div class="wpct">15%</div></div>
+      <div class="weight"><div class="wlab">客户沟通与经营</div><div class="track"><div class="fill" style="width:15%"></div></div><div class="wpct">15%</div></div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="tag">L1</div><h4>部署工程师认证</h4><p>完成单用例全流程交付，通过 G1–G3 验收门。</p></div>
+      <div class="card"><div class="tag">L2</div><h4>高级 FDE 认证</h4><p>独立负责账户，通过全部五门并完成带教。</p></div>
+      <div class="card"><div class="tag">L3</div><h4>FDE Tech Lead 认证</h4><p>技术领导 + 评估体系 + 可复用资产沉淀经评审通过。</p></div>
+    </div>
+  </section>
+
+  <section id="ops">
+    <div class="sec-head"><span class="sec-num">07</span><h3>培训运营机制</h3></div>
+    <p class="lead">决定成败的四个设计——环境、师资、回流、激励。</p>
+    <div class="grid g4">
+      <div class="card"><div class="tag">01 · 环境</div><h4>真实沙箱</h4><p>不用干净玩具数据，用带 schema 缺失、脏数据、权限混乱的真实环境。</p></div>
+      <div class="card"><div class="tag">02 · 师资</div><h4>双导师制</h4><p>技术深潜导师 + 客户经营导师，peer coaching 贯穿全程。</p></div>
+      <div class="card"><div class="tag">03 · 回流</div><h4>Field intelligence</h4><p>每个项目强制产出结构化情报，回流平台团队并沉淀为可复用加速器。</p></div>
+      <div class="card"><div class="tag">04 · 激励</div><h4>真实交付绑定</h4><p>与真实客户用例、真实交付物评估挂钩，形成学习—实战—沉淀—复用飞轮。</p></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="sec-head"><span class="sec-num">08</span><h3>配套工具栈</h3></div>
+    <p class="lead"><span class="hl">Tool-agnostic</span>——按问题选工具，而非默认栈。这正是 Accenture 对 FDE 的要求。</p>
+    <div class="tags">
+      <span class="t"><b>模型</b> Claude · GPT · Gemini</span>
+      <span class="t"><b>编排</b> LangChain · LangGraph · LlamaIndex · CrewAI · AutoGen · Google ADK · Microsoft Agent Framework</span>
+      <span class="t"><b>向量库</b> Pinecone · pgvector · Weaviate · Qdrant</span>
+      <span class="t"><b>数据</b> Snowflake · Databricks · BigQuery</span>
+      <span class="t"><b>云与 IaC</b> AWS · Azure · GCP · Docker · Kubernetes · Terraform</span>
+      <span class="t"><b>可观测</b> LangSmith · Langfuse · Phoenix · Weights &amp; Biases</span>
+    </div>
+  </section>
+
+  <section id="compact">
+    <div class="sec-head"><span class="sec-num">09</span><h3>4 天压缩版（初级）</h3></div>
+    <p class="lead">面向快速铺量的一线部署工程师，四天集中开班，学练结合、即学即用。</p>
+    <div class="tl">
+      <div class="item"><div class="d">DAY 01</div><h5>认知与案例</h5><p>FDE 起源、AI 落地鸿沟、Palantir 案例拆解、AI + 行业范式。</p></div>
+      <div class="item"><div class="d">DAY 02</div><h5>模式与能力</h5><p>FDE 模式三要素、发现方法、制造业 / 行业能力模型与评估。</p></div>
+      <div class="item"><div class="d">DAY 03</div><h5>技术与演练</h5><p>大模型 / RAG / AI Agent 技术底座、软技能体系、课堂演练。</p></div>
+      <div class="item"><div class="d">DAY 04</div><h5>实战与评估</h5><p>场景识别与量化评估、MVP 迭代闭环、结业答辩。</p></div>
+    </div>
+  </section>
+
+  <section id="source">
+    <div class="sec-head"><span class="sec-num">10</span><h3>依据来源</h3></div>
+    <div class="card">
+      <ul style="padding-left:18px">
+        <li>Accenture 官方 Senior FDE 岗位定义（Strategic Client Leadership / Solution Design &amp; Delivery / Technical Leadership / Governance &amp; Operational Excellence）</li>
+        <li>Accenture ANZ FDE 招聘说明：从 volume-based 多年交付转向 AI-first sprint-based reinvention，days 出 PoC、weeks 上生产</li>
+        <li>Accenture 360° 价值框架与 AI 规模化应用研究（CEO 赞助乘数、五大核心要务）</li>
+        <li>Accenture × Google Cloud 1,000 人 Gemini Enterprise FDE 单元、与 Palantir 合作规模化 FDE 方法论</li>
+        <li>行业通行 FDE 能力框架与课程体系（T-shaped 五域、五阶段、五个客户验收门与加权 rubric）</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <b>企业 FDE 培训教程</b> · 参考 Accenture 角色定义与交付方法论 · 可分享网页版<br>
+    关键词：<span class="hl">AI-first</span> · <span class="hl">360° 价值</span> · <span class="hl">T 型人才</span> · <span class="hl">Responsible AI</span> · <span class="hl">Field intelligence 回流</span>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id=e.target.id;
+        links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id)});
+      }
+    });
+  },{rootMargin:'-15% 0px -70% 0px',threshold:0});
+  secs.forEach(function(s){obs.observe(s)});
+})();
+</script>
+</body>
+</html>
